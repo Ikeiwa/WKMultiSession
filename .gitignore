@@ -19,3 +19,4 @@ UserConfig.props
 *.userosscache
 *.sln.docstates
 /Store/*.dll
+/Store/*.zip
