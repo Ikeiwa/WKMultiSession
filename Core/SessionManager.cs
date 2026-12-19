@@ -4,6 +4,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using BepInEx.Bootstrap;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -42,13 +43,32 @@ public static class SessionManager
     private const string ConfigFile = "active-sessions.json";
     public const string DefaultSession = "Default";
 
+    public static string GetSaveName(M_Gamemode gamemode)
+    {
+        return gamemode.gamemodeName.ToLower() +
+               (CL_GameManager.IsHardmode() ? "-hardmode" : string.Empty);
+    }
+
+    public static bool CanSave(string saveName)
+    {
+        string path = Path.Combine(ShipmatesIO.PersistentDataPath, "Sessions/");
+        ShipmatesIO.CreateDirectory(path);
+        int saveCount = Directory.EnumerateFiles(path, $"{saveName}#*#-save.session").Count();
+        
+        return saveCount > 0;
+    }
+
     public static string GetSession(string saveName)
     {
         if (_sessions == null)
             LoadSessions();
 
         if (_sessions != null && _sessions.TryGetValue(saveName, out var session))
+        {
+            if(!session.Sessions.Contains(session.ActiveSession))
+                AddSession(saveName, session.ActiveSession);
             return session.ActiveSession;
+        }
 
         SetSession(saveName, DefaultSession);
 
@@ -98,7 +118,12 @@ public static class SessionManager
         if(File.Exists(savePath))
             File.Delete(savePath);
         
-        _sessions[saveName].Sessions.Remove(session);
+        var currentSession = _sessions[saveName];
+        currentSession.Sessions.Remove(session);
+
+        if (currentSession.ActiveSession == session || currentSession.Sessions.Count == 0)
+            currentSession.ActiveSession = DefaultSession;
+        
         SaveSessions();
     }
 
@@ -134,6 +159,10 @@ public static class SessionManager
         
         int oldSessionIndex = _sessions[saveName].Sessions.IndexOf(oldSession);
         _sessions[saveName].Sessions[oldSessionIndex] = newSession;
+
+        if (_sessions[saveName].ActiveSession == oldSession)
+            _sessions[saveName].ActiveSession = newSession;
+        
         SaveSessions();
 
         return true;

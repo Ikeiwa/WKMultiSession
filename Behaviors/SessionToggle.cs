@@ -172,9 +172,6 @@ public class SessionToggle : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (sessionName == SessionManager.DefaultSession)
-            return;
-
         _editButton.gameObject.SetActive(true);
         _deleteButton.gameObject.SetActive(true);
     }

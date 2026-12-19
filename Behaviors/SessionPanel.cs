@@ -19,11 +19,13 @@ public class SessionPanel : MonoBehaviour
     private readonly Dictionary<string, SessionToggle> _sessionToggles = [];
     private TMP_Text _sessionInfos;
 
-    private string SaveName => _gamemodeScreen.baseGamemode.gamemodeName.ToLower() +
-                               (CL_GameManager.IsHardmode() ? "-hardmode" : string.Empty);
+    private string SaveName => SessionManager.GetSaveName(_gamemodeScreen.baseGamemode);
 
     public static void CreatePanel(UI_GamemodeScreen_Panel owner, UI_GamemodeScreen gamemodeScreen)
     {
+        if (!SessionManager.CanSave(SessionManager.GetSaveName(gamemodeScreen.baseGamemode)))
+            return;
+        
         // Create open panel button
         var openPanel = Instantiate(owner.firstSelect.gameObject, owner.firstSelect.transform.parent);
         openPanel.transform.SetAsFirstSibling();
@@ -165,11 +167,19 @@ public class SessionPanel : MonoBehaviour
 
     private void ValidateSession()
     {
-        var activeToggle = _sessionToggles.Values.FirstOrDefault(t => t.Active);
-        if (activeToggle)
+        if (_sessionToggles.Count == 0)
         {
-            SessionManager.SetSession(SaveName, activeToggle.sessionName);
+            SessionManager.SetSession(SaveName, SessionManager.DefaultSession);
         }
+        else
+        {
+            var activeToggle = _sessionToggles.Values.FirstOrDefault(t => t.Active);
+            if (activeToggle)
+            {
+                SessionManager.SetSession(SaveName, activeToggle.sessionName);
+            }
+        }
+        
 
         ClosePanel();
     }

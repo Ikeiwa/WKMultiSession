@@ -72,11 +72,6 @@
   </ItemGroup>
   
   <ItemGroup>
-    <None Remove="Resources\Icons\DeleteSession.png" />
-    <EmbeddedResource Include="Resources\Icons\DeleteSession.png" />
-    <None Remove="Resources\Icons\SwapSession.png" />
-    <EmbeddedResource Include="Resources\Icons\SwapSession.png" />
-    <None Remove="Resources\Icons\EditSession.png" />
-    <EmbeddedResource Include="Resources\Icons\EditSession.png" />
+    <EmbeddedResource Include="Resources/Icons/*.png"/>
   </ItemGroup>
 </Project>

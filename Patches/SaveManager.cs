@@ -59,6 +59,14 @@ public static class Patch_CLSaveManager_DeleteSessionSave
         var session = SessionManager.GetSession(fileName);
         gamemodeName = $"{fileName}#{session}#";
         hardmode = false;
+        
+        ShipmatesIO.CreateDirectory(Path.Combine(ShipmatesIO.PersistentDataPath, "Sessions/"));
+        string jsonPath = Path.Combine(ShipmatesIO.PersistentDataPath, "Sessions/" + gamemodeName + "-save.session.json");
+        
+        if(File.Exists(jsonPath))
+            File.Delete(jsonPath);
+        
+        SessionManager.RemoveSession(fileName, session);
     }
 }
 
