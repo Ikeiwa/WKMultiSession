@@ -18,3 +18,4 @@ UserConfig.props
 *.user
 *.userosscache
 *.sln.docstates
+/Store/*.dll
