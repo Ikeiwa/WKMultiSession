@@ -2,9 +2,9 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <AssemblyName>WKMultiSession</AssemblyName>
+    <AssemblyName>ikeiwa.WKMultiSession</AssemblyName>
     <Description>A White Knuckle mod that let you manage multiple session saves.</Description>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
     <Title>White Knuckle Multi-Sessions</Title>
@@ -12,6 +12,7 @@
 	<WhiteKnuckleDir>Defined in WKSimpleMultiplayerEx.csproj.user!!</WhiteKnuckleDir>
 	<BepInExPluginsDir>Defined in WKSimpleMultiplayerEx.csproj.user!!</BepInExPluginsDir>
     <CopyToBepInExPluginsDir>true</CopyToBepInExPluginsDir>
+    <PackageId>WKMultiSession</PackageId>
   </PropertyGroup>
   
   <Import Project="Properties/DeployToPlugins.targets" />

@@ -1,8 +1,8 @@
 {
     "name": "Multi_Session",
-    "version_number": "1.0.0",
+    "version_number": "1.0.1",
     "website_url": "https://github.com/Ikeiwa/WKMultiSession",
-    "description": "Allow multiple save files for any gamemode that allow saving",
+    "description": "Allow multiple save files for any gamemode that allows saving",
     "dependencies": [
         "BepInEx-BepInExPack-5.4.2305"
     ]
