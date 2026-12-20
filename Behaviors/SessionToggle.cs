@@ -162,6 +162,7 @@ public class SessionToggle : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     private void Rename(string newName)
     {
+        newName = newName.ToLowerInvariant();
         if (_sessionPanel.RenameSession(sessionName, newName))
             _titleText.text = newName;
         

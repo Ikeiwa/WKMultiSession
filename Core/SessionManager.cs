@@ -41,7 +41,7 @@ public static class SessionManager
     private static Dictionary<string, GameModeSessions> _sessions = null;
     private const string SessionsFolder = "Sessions";
     private const string ConfigFile = "active-sessions.json";
-    public const string DefaultSession = "Default";
+    public const string DefaultSession = "default";
 
     public static string GetSaveName(M_Gamemode gamemode)
     {
@@ -60,6 +60,8 @@ public static class SessionManager
 
     public static string GetSession(string saveName)
     {
+        ModLogger.Debug($"Loading session for {saveName}");
+        
         if (_sessions == null)
             LoadSessions();
 
@@ -77,6 +79,8 @@ public static class SessionManager
 
     public static void SetSession(string saveName, string session)
     {
+        ModLogger.Debug($"Setting session {session} for {saveName}");
+        
         if (_sessions == null)
             LoadSessions();
 
@@ -88,8 +92,12 @@ public static class SessionManager
 
     public static void AddSession(string saveName, string session)
     {
+        ModLogger.Debug($"Adding session {session} to {saveName}");
+        
         if (string.IsNullOrWhiteSpace(session))
             return;
+
+        session = session.ToLowerInvariant();
         
         if (_sessions == null)
             LoadSessions();
@@ -104,6 +112,8 @@ public static class SessionManager
 
     public static void RemoveSession(string saveName, string session)
     {
+        ModLogger.Debug($"Removing session {session} from {saveName}");
+        
         if (_sessions == null)
             LoadSessions();
         
@@ -114,6 +124,7 @@ public static class SessionManager
         
         ShipmatesIO.CreateDirectory(Path.Combine(ShipmatesIO.PersistentDataPath, "Sessions/"));
         string savePath = Path.Combine(ShipmatesIO.PersistentDataPath, $"Sessions/{saveName}#{session}#-save.session");
+        ModLogger.Debug($"Deleting savefile {savePath}");
         
         if(File.Exists(savePath))
             File.Delete(savePath);
@@ -122,13 +133,15 @@ public static class SessionManager
         currentSession.Sessions.Remove(session);
 
         if (currentSession.ActiveSession == session || currentSession.Sessions.Count == 0)
-            currentSession.ActiveSession = DefaultSession;
+            SetSession(saveName, DefaultSession);
         
         SaveSessions();
     }
 
     public static bool RenameSession(string saveName, string oldSession, string newSession)
     {
+        ModLogger.Debug($"Renaming session {oldSession} to {newSession} for {saveName}");
+        
         if (_sessions == null)
             LoadSessions();
         
@@ -155,6 +168,7 @@ public static class SessionManager
             if(File.Exists(newSavePath))
                 File.Delete(newSavePath);
             File.Move(oldSavePath, newSavePath);
+            ModLogger.Debug($"Renaming save file \n{oldSavePath}\nto\n{newSavePath}");
         }
         
         int oldSessionIndex = _sessions[saveName].Sessions.IndexOf(oldSession);
@@ -206,6 +220,8 @@ public static class SessionManager
 
     public static SessionInfos GetSessionInfos(string saveName, string session)
     {
+        ModLogger.Debug($"Getting session {session} stats for {saveName}");
+        
         saveName = $"{saveName}#{session}#";
         
         ShipmatesIO.CreateDirectory(Path.Combine(ShipmatesIO.PersistentDataPath, "Sessions/"));

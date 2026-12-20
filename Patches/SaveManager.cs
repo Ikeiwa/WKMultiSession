@@ -11,6 +11,7 @@ public static class Patch_CLSaveManager_SaveSessionToFile
     [HarmonyPrefix]
     public static void Prefix(CL_SaveManager.SessionSave data, ref string fileName)
     {
+        ModLogger.Debug($"WK Save session for {fileName}");
         var session = SessionManager.GetSession(fileName);
         fileName = $"{fileName}#{session}#";
         
@@ -28,6 +29,7 @@ public static class Patch_CLSaveManager_LoadSessionFromFile
     [HarmonyPrefix]
     public static void Prefix(ref string fileName)
     {
+        ModLogger.Debug($"WK Load session for {fileName}");
         var session = SessionManager.GetSession(fileName);
         string customFileName = $"{fileName}#{session}#";
 
@@ -55,18 +57,21 @@ public static class Patch_CLSaveManager_DeleteSessionSave
     {
         var fileName = gamemodeName.ToLower();
         if (hardmode) fileName += "-hardmode";
+        ModLogger.Debug($"WK Deleting session for {fileName}");
         
         var session = SessionManager.GetSession(fileName);
         gamemodeName = $"{fileName}#{session}#";
         hardmode = false;
         
         ShipmatesIO.CreateDirectory(Path.Combine(ShipmatesIO.PersistentDataPath, "Sessions/"));
-        string jsonPath = Path.Combine(ShipmatesIO.PersistentDataPath, "Sessions/" + gamemodeName + "-save.session.json");
+        string savePath = Path.Combine(ShipmatesIO.PersistentDataPath, "Sessions/" + gamemodeName + "-save.session");
+        string jsonPath = savePath+".json";
+        
+        if(File.Exists(jsonPath) || File.Exists(savePath))
+            SessionManager.RemoveSession(fileName, session);
         
         if(File.Exists(jsonPath))
             File.Delete(jsonPath);
-        
-        SessionManager.RemoveSession(fileName, session);
     }
 }
 
