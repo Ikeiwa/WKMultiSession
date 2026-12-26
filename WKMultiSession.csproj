@@ -13,7 +13,7 @@
 	<BepInExPluginsDir>Defined in WKSimpleMultiplayerEx.csproj.user!!</BepInExPluginsDir>
     <CopyToBepInExPluginsDir>true</CopyToBepInExPluginsDir>
     <PackageId>$(AssemblyName)</PackageId>
-    <Version>$(AssemblyVersion)</Version>
+    <Version>1.0.3</Version>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   
