@@ -171,6 +171,17 @@ public static class SessionManager
             ModLogger.Debug($"Renaming save file \n{oldSavePath}\nto\n{newSavePath}");
         }
         
+        string oldSaveJsonPath = oldSavePath+".json";
+        string newSaveJsonPath = newSavePath+".json";
+
+        if (File.Exists(oldSaveJsonPath))
+        {
+            if(File.Exists(newSaveJsonPath))
+                File.Delete(newSaveJsonPath);
+            File.Move(oldSaveJsonPath, newSaveJsonPath);
+            ModLogger.Debug($"Renaming save file json \n{oldSaveJsonPath}\nto\n{newSaveJsonPath}");
+        }
+        
         int oldSessionIndex = _sessions[saveName].Sessions.IndexOf(oldSession);
         _sessions[saveName].Sessions[oldSessionIndex] = newSession;
 
