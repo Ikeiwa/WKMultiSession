@@ -1,6 +1,6 @@
 {
     "name": "Multi_Session",
-    "version_number": "1.0.2",
+    "version_number": "1.0.3",
     "website_url": "https://github.com/Ikeiwa/WKMultiSession",
     "description": "Allow multiple save files for any gamemode that allows saving",
     "dependencies": [
